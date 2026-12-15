@@ -1,0 +1,40 @@
+image:
+  repository: ""
+  tag: "v1"
+  pullPolicy: IfNotPresent
+service:
+  type: LoadBalancer
+  publicSubnetIds:
+    - subnet-0095627e7391f8898
+    - subnet-01f53709891ab7c03
+    - subnet-0a92e8f2a75f07905
+  port: 80
+  targetPort: 8000
+config:
+  POSTGRES_DB: docker_lesson
+  POSTGRES_USER: django
+  POSTGRES_HOST: db
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,.elb.amazonaws.com,.elb.us-east-1.amazonaws.com"
+existingSecret: django-secrets
+postgres:
+  enabled: true
+  image: postgres:17-alpine
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+ingress:
+  enabled: false
+  className: nginx
+  host: ""
+  path: /
+  pathType: Prefix
+  tls: true
+  clusterIssuer: letsencrypt-prod

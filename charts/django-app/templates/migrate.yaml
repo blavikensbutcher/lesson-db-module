@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate-{{ printf "%s:%s" .Values.image.repository .Values.image.tag | sha256sum | trunc 12 }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          {{- include "django.container" . | nindent 10 }}
+          command: ["python", "manage.py", "migrate", "--noinput"]

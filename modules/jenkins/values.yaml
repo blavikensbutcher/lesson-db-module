@@ -1,0 +1,23 @@
+controller:
+  serviceType: ClusterIP
+  numExecutors: 0
+  additionalPlugins:
+    - job-dsl
+    - credentials-binding
+  additionalExistingSecrets:
+    - name: jenkins-github
+      keyName: username
+    - name: jenkins-github
+      keyName: token
+  resources:
+    requests:
+      cpu: 250m
+      memory: 768Mi
+    limits:
+      memory: 2Gi
+  javaOpts: "-Xms256m -Xmx1024m"
+persistence:
+  enabled: true
+  size: 8Gi
+agent:
+  enabled: true

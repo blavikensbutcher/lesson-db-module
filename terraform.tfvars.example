@@ -1,0 +1,10 @@
+identifier         = "db-module-pidnebesnyi-volodymyr"
+vpc_id             = "vpc-036f83c1f8824e56e"
+subnet_ids         = ["subnet-0ce0497c02f8d245d", "subnet-0736c054da48d3a5a", "subnet-0c77d5554c88593ff"]
+allowed_ipv4_cidrs = ["10.0.4.0/24", "10.0.5.0/24", "10.0.6.0/24"]
+
+use_aurora          = false
+engine              = "postgres"
+multi_az            = false
+deletion_protection = false
+skip_final_snapshot = true
